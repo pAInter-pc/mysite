@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index-admin.html
+
+Sitemap: https://xn--80aaafd2atdwhiodj7e2dn8d.xn--p1ai/sitemap.xml
