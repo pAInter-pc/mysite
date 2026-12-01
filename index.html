@@ -78,26 +78,30 @@
   };
 
 /* ---------- Юридические документы: управление окном ---------- */
-var kzLegalBackdrop=document.getElementById('kz-legal-backdrop');
-var kzLegalTitle=document.getElementById('kz-legal-title');
-var kzLegalNames={privacy:'Политика обработки персональных данных',seller:'Сведения о продавце',delivery:'Порядок заказа, оплаты и доставки'};
+var kzLegalNames={privacy:'Политика обработки персональных данных',seller:'Сведения о продавце',delivery:'Заказ, оплата и доставка'};
 function kzLegalShow(name){
-  if(!kzLegalBackdrop)return;
-  var valid=!!kzLegalNames[name]; if(!valid)name='privacy';
-  kzLegalBackdrop.querySelectorAll('[data-kz-legal-doc]').forEach(function(el){el.hidden=el.getAttribute('data-kz-legal-doc')!==name;});
-  kzLegalBackdrop.querySelectorAll('[data-kz-legal-tab]').forEach(function(el){el.setAttribute('aria-selected',String(el.getAttribute('data-kz-legal-tab')===name));});
-  kzLegalTitle.textContent=kzLegalNames[name];
-  kzLegalBackdrop.hidden=false;kzLegalBackdrop.setAttribute('aria-hidden','false');
+  var bd=document.getElementById('kz-legal-backdrop');if(!bd)return;
+  var valid=!!kzLegalNames[name];if(!valid)name='privacy';
+  bd.querySelectorAll('[data-kz-legal-doc]').forEach(function(el){el.hidden=el.getAttribute('data-kz-legal-doc')!==name;});
+  bd.querySelectorAll('[data-kz-legal-tab]').forEach(function(el){el.setAttribute('aria-selected',String(el.getAttribute('data-kz-legal-tab')===name));});
+  var t=document.getElementById('kz-legal-title');if(t)t.textContent=kzLegalNames[name];
+  bd.hidden=false;bd.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
 }
-function kzLegalHide(){if(!kzLegalBackdrop)return;kzLegalBackdrop.hidden=true;kzLegalBackdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.querySelectorAll('[data-kz-legal-open]').forEach(function(el){el.addEventListener('click',function(){kzLegalShow(el.getAttribute('data-kz-legal-open'));});});
-if(kzLegalBackdrop){
-  kzLegalBackdrop.querySelectorAll('[data-kz-legal-tab]').forEach(function(el){el.addEventListener('click',function(){kzLegalShow(el.getAttribute('data-kz-legal-tab'));});});
-  document.getElementById('kz-legal-close').addEventListener('click',kzLegalHide);
-  kzLegalBackdrop.addEventListener('click',function(e){if(e.target===kzLegalBackdrop)kzLegalHide();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!kzLegalBackdrop.hidden)kzLegalHide();});
+function kzLegalHide(){
+  var bd=document.getElementById('kz-legal-backdrop');if(!bd)return;
+  bd.hidden=true;bd.setAttribute('aria-hidden','true');document.body.style.overflow='';
 }
+function kzLegalInit(){
+  if(kzLegalInit.done)return;kzLegalInit.done=true;
+  var bd=document.getElementById('kz-legal-backdrop');if(!bd)return;
+  document.querySelectorAll('[data-kz-legal-open]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();kzLegalShow(el.getAttribute('data-kz-legal-open'));});});
+  bd.querySelectorAll('[data-kz-legal-tab]').forEach(function(el){el.addEventListener('click',function(){kzLegalShow(el.getAttribute('data-kz-legal-tab'));});});
+  var cl=document.getElementById('kz-legal-close');if(cl)cl.addEventListener('click',kzLegalHide);
+  bd.addEventListener('click',function(e){if(e.target===bd)kzLegalHide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bd.hidden)kzLegalHide();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kzLegalInit);else kzLegalInit();
 
 })();
 
@@ -774,7 +778,6 @@ body.owner .order [data-t],body.owner .ccol.farm [data-t],body.owner .footer [da
     </div>
     <div class="soc-row reveal">
       <a class="soc vk" data-vk="" href="https://vk.ru/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#vk"></use></svg><span data-t="socVk">Мы в ВК</span></a>
-      <a class="soc ig" data-ig="" href="https://www.instagram.com/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#ig"></use></svg><span data-t="socIg">Мы в Инстаграмм</span></a>
     </div>
   </div>
 </section>
@@ -825,7 +828,6 @@ body.owner .order [data-t],body.owner .ccol.farm [data-t],body.owner .footer [da
       </div>
       <div class="soc-row">
         <a class="soc vk" data-vk="" href="https://vk.ru/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#vk"></use></svg><span data-t="socVk">Мы в ВК</span></a>
-        <a class="soc ig" data-ig="" href="https://www.instagram.com/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#ig"></use></svg><span data-t="socIg">Мы в Инстаграмм</span></a>
       </div>
       <p class="fine" data-t="kFine">Хотите приехать в гости? Позвоните — подскажем, как удобнее добраться и когда мы на месте.<br>Сайт — визитная карточка: заказы только по телефону.</p>
     </div>
@@ -848,7 +850,6 @@ body.owner .order [data-t],body.owner .ccol.farm [data-t],body.owner .footer [da
     </div>
     <div class="footer-soc">
       <a class="soc vk" data-vk="" href="https://vk.ru/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#vk"></use></svg><span data-t="socVk">Мы в ВК</span></a>
-      <a class="soc ig" data-ig="" href="https://www.instagram.com/cheese_and_i" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#ig"></use></svg><span data-t="socIg">Мы в Инстаграмм</span></a>
       <a class="soc" data-tg="" href="https://t.me/Ta4super" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#tg"></use></svg>Telegram</a>
       <a class="soc" data-msg="" href="https://web.max.ru/110228950" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#msg"></use></svg>MAX</a>
     </div>
@@ -940,18 +941,21 @@ body.owner .order [data-t],body.owner .ccol.farm [data-t],body.owner .footer [da
         <p>Для уточнения ассортимента, наличия, стоимости и условий получения продукции позвоните по номеру <a href="tel:+79152208898">+7 (915) 220-88-98</a> или свяжитесь с продавцом через Telegram либо MAX. Перед поездкой на самовывоз рекомендуется уточнить наличие и время получения.</p>
       </article>
       <article class="kz-legal-doc" data-kz-legal-doc="delivery" hidden="">
-        <h2>Порядок заказа, оплаты и доставки</h2>
-        <div class="kz-legal-note">Сайт — информационная визитка. Корзины, формы заказа и онлайн-оплаты нет. Просмотр сайта сам по себе не означает оформление или подтверждение заказа.</div>
-        <h3>1. Согласование заказа</h3>
-        <p>Покупатель уточняет наличие, ассортимент, характеристики и стоимость продукции по телефону или через Telegram/MAX. Стороны согласовывают наименование и количество товара, цену, способ и срок получения. Продавец подтверждает возможность исполнения заказа.</p>
-        <h3>2. Оплата</h3>
-        <p>Оплата согласованного заказа производится банковской картой, через Систему быстрых платежей (СБП) или наличными — конкретный доступный способ подтверждается при согласовании заказа. Онлайн-оплата на сайте не осуществляется.</p>
-        <h3>3. Самовывоз</h3>
-        <p>Адрес самовывоза: Краснодарский край, г. Горячий Ключ, ул. Свердлова, 21А. Готовность заказа и время получения необходимо предварительно согласовать по телефону <a href="tel:+79152208898">+7 (915) 220-88-98</a>.</p>
-        <h3>4. Доставка</h3>
-        <p>Доставка может осуществляться собственным курьером или сторонней курьерской службой. Стоимость, срок, адрес и способ передачи согласовываются до подтверждения заказа.</p>
+        <h2>Заказ, оплата и доставка</h2>
+        <div class="kz-legal-note"><strong>Коротко.</strong> Заказ — по телефону. Оплата — наличными или через СБП. Доставка — самовывоз или транспортной компанией, услуги которой оплачиваются отдельно.</div>
+        <h3>1. Заказ — по телефону</h3>
+        <p>Позвоните по номеру <a href="tel:+79152208898">+7 (915) 220-88-98</a>: согласуем состав и количество, наличие, цену, способ и время получения. Заказ считается принятым, когда продавец подтвердил его по телефону.</p>
+        <p>Сайт — информационная визитка: корзины, формы оформления заказа и онлайн-оплаты на нём нет. Просмотр сайта сам по себе не означает оформление заказа.</p>
+        <h3>2. Оплата — наличными или через СБП</h3>
+        <p>Оплата производится при получении: наличными или через Систему быстрых платежей (СБП) по QR-коду. Онлайн-оплата на сайте не проводится, данные банковских карт продавец не запрашивает.</p>
+        <h3>3. Доставка — самовывоз</h3>
+        <p>Забрать заказ можно по двум адресам:</p>
+        <ul><li>Краснодарский край, г. Горячий Ключ, ул. Свердлова, 21А — сыроварня и самовывоз;</li><li>г. Краснодар, Сенной район, ул. Рашпилевская, 137 — точка продаж.</li></ul>
+        <p>Перед поездкой позвоните и уточните наличие и время получения: заказ собирается к согласованному времени.</p>
+        <h3>4. Доставка транспортной компанией</h3>
+        <p>Заказ можно отправить транспортной компанией. Стоимость и срок доставки согласовываются при заказе. Услуги транспортной компании оплачиваются отдельно и в стоимость продукции не входят.</p>
         <h3>5. Получатель, отличный от покупателя</h3>
-        <p>Если заказ предназначен другому человеку, для доставки могут потребоваться имя, телефон и адрес получателя. Покупателю следует сообщить получателю о передаче этих сведений продавцу и курьеру. Оператор обрабатывает данные получателя только в необходимом объёме и при наличии предусмотренного законом основания.</p>
+        <p>Если заказ предназначен другому человеку, для доставки могут потребоваться имя, телефон и адрес получателя. Покупателю следует сообщить получателю о передаче этих сведений продавцу и перевозчику. Продавец обрабатывает данные получателя только в необходимом объёме и при наличии предусмотренного законом основания.</p>
         <h3>6. Момент заключения договора</h3>
         <p>Правовая квалификация зависит от фактических обстоятельств. Если покупатель только уточняет наличие, а окончательно выбирает товар и заключает договор после непосредственного ознакомления с ним, применяется модель обычной розничной продажи. Если товар и существенные условия согласованы дистанционно до личного осмотра, конкретная сделка может подпадать под правила дистанционной продажи. В таком случае продавец предоставляет потребителю предусмотренную законом информацию и соблюдает специальные требования к дистанционной продаже.</p>
         <h3>7. Качество и права покупателя</h3>
@@ -1454,7 +1458,6 @@ function buildPanelInner(){
     opBody.appendChild(field('Ссылка MAX',C.max,'max'));
     opBody.appendChild(field('Ссылка Telegram',C.telegram,'telegram'));
     opBody.appendChild(field('Ссылка «Мы в ВК»',C.vk,'vk'));
-    opBody.appendChild(field('Ссылка «Мы в Инстаграмм»',C.instagram,'instagram'));
     bindFields(opBody,function(k,v){v=v.trim();if(k==='phone')C.phone='+'+v.replace(/\D/g,'');else C[k]=v;applyContacts();renderGrid();persist();});
     opBody.appendChild(el('div','op-sep'));
     opBody.appendChild(btn('Загрузить логотип','gold',function(){var f=d.getElementById('logo-file');if(f)f.click();}));
